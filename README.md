@@ -33,7 +33,7 @@ This exact bound eliminates over **99.9%** of all even shifts $d \le x - 3$ in m
 | **`800`** *(new)* | **`21,529`** | `210` | `26.911` |
 | **`900`** *(new)* | **`24,841`** | **`420`** | `27.601` |
 
-The full exact table `L(2, 2)` through `L(2, 900)` (899 exact values, `FNV-1a HASH = 1902d3ab87f7bb50`) plus exact verified milestone witnesses are stored in `constants.json`.
+The full exact table `L(2, 2)` through `L(2, 900)` (899 exact values, `FNV-1a HASH = 1902d3ab87f7bb50`) and 13 milestone witnesses are stored in `constants.json`, and **explicit verified witness grids for all 899 values `n = 2..900`** (810,898 total pairwise-coprime grid sums, uncompressed SHA-256 `44ed58b8212c77cc...`) are stored in `witnesses_2_900.json.gz` (113 KB compressed).
 
 ## Dual Independent Verification
 
@@ -42,14 +42,14 @@ The full exact table `L(2, 2)` through `L(2, 900)` (899 exact values, `FNV-1a HA
 | `engine_a.cpp` | Exact Prime-Pair UB + full kernelization (simplicial folding + general subset dominance) + connected components + pure C++ Prime-Clique Slack-Branching MIS (with $O(K)$ Sinz fallback above 5,000 B&B nodes) | `7,524` exact calls (`2,061` pure B&B, `1,927` Sinz fallback) | `479.186 s` (1 core) | `1902d3ab87f7bb50` |
 | `engine_b.cpp` | **Zero-kernelization** raw shared-prime hypergraph CaDiCaL both-directions verifier (Sinz sequential-counter `AtMostOne` + clique-cover slack `AtMostK` + exact monotone block-exclusion) | `12` surviving shifts, `556` lower-bound pairs certified (`606` UNSAT), `899` SAT existence proofs | `89.444 s` (2 cores) | `1902d3ab87f7bb50` |
 
-## Quick Verification (< 2 s, Python stdlib only)
+## Quick Verification (< 1 s, Python stdlib only)
 
 ```sh
 python3 verify.py
 python3 verify.py --self-test
 ```
 
-`verify.py` verifies strict monotonicity and parity of all 899 values `L(2, 2..900)`, checks the FNV-1a digest and all baseline milestones (`40, 100, 156, 200, 300, 442`), directly verifies exact pairwise coprimality of every milestone witness grid (including `n = 900`, 1,800 pairwise-coprime sums $\le 24{,}841$), and independently recomputes `L(2, 2..10)` by pure-Python exhaustive search.
+`verify.py` verifies strict monotonicity and parity of all 899 values `L(2, 2..900)`, checks the FNV-1a digest and all baseline milestones (`40, 100, 156, 200, 300, 442`), **directly verifies all 899 witness grids (`n = 2..900`, 810,898 pairwise-coprime sums)** in `witnesses_2_900.json.gz` from the raw grid definition (distinctness, bounds $2 \le v_j < v_j + d \le L(2, n)$, and pairwise coprimality of every grid), double-checks all 13 milestone witnesses by trial division, independently recomputes `L(2, 2..10)` by pure-Python exhaustive search, and passes planted-fault negative controls (`--self-test`, `--self-test-violation`).
 
 ## Credits
 

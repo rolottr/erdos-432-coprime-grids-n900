@@ -617,17 +617,10 @@ int main(int argc, char** argv) {
     for (int k = 2; k <= n_max; ++k) {
         cout << "L " << k << " " << L_val[k] << " " << L_d[k] << "\n";
     }
-    // Print compact witnesses for milestone n's (and n_max!)
-    for (int k : {2, 10, 40, 100, 156, 200, 300, 442, 500, 600, 700, 800, 900, 1000}) {
-        if (k <= n_max) {
-            cout << "WIT " << k << " " << L_val[k] << " " << L_d[k];
-            for (int v : L_wit[k]) cout << " " << v;
-            cout << "\n";
-        }
-    }
-    if (n_max != 1000 && n_max > 442) {
-        cout << "WIT " << n_max << " " << L_val[n_max] << " " << L_d[n_max];
-        for (int v : L_wit[n_max]) cout << " " << v;
+    // Print compact witnesses for all n = 2..n_max
+    for (int k = 2; k <= n_max; ++k) {
+        cout << "WIT " << k << " " << L_val[k] << " " << L_d[k];
+        for (int v : L_wit[k]) cout << " " << v;
         cout << "\n";
     }
     return 0;
